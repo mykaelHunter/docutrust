@@ -1,0 +1,15 @@
+Installation of Invoke-AtomicRedTeam is complete. You can now use the Invoke-AtomicTest function
+See Wiki at https://github.com/redcanaryco/invoke-atomicredteam/wiki for complete details
+PathToAtomicsFolder = /root/AtomicRedTeam/atomics
+
+Executing test: T1552.001-1 Find AWS credentials
+/root/.aws/credentials
+Exit code: 0
+[31;1mip: [0m/root/AtomicRedTeam/invoke-atomicredteam/Public/Get-PreferredIPAddress.ps1:9[0m
+[31;1m[0m[36;1mLine |[0m
+[31;1m[0m[36;1m[36;1m   9 | [0m         return [36;1mip[0m -4 -br addr show | sed -n -e 's/^.*UP\s* //p' | cut …[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m                ~~[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mThe term 'ip' is not recognized as a name of a cmdlet, function, script[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m     | [31;1mfile, or executable program. Check the spelling of the name, or if a[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m[31;1m[36;1m     | [31;1mpath was included, verify that the path is correct and try again.[0m
+Done executing test: T1552.001-1 Find AWS credentials
