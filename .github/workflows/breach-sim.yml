@@ -2,7 +2,7 @@ name: Breach Simulation
 
 on:
   schedule:
-    - cron: "5-59/15 * * * *"
+    - cron: "0 3 * * *"        # daily 03:00 UTC (default branch only)
   workflow_dispatch:
     inputs:
       disable_custom_rules:
