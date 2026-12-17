@@ -1,0 +1,50 @@
+**********************
+PowerShell transcript start
+Start time: 20261217114731
+Username: atomic-attacker\root
+RunAs User: atomic-attacker\root
+Configuration Name: 
+Machine: atomic-attacker (Unix 7.3.9.300)
+Host Application: /opt/microsoft/powershell/7/pwsh.dll
+Process ID: 691
+PSVersion: 7.5.0
+PSEdition: Core
+GitCommitId: 7.5.0
+OS: Ubuntu 22.04.5 LTS
+Platform: Unix
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is /tmp/d5-transcript.txt
+PS /> "START: $((Get-Date).ToUniversalTime().ToString('o'))"
+START: 2026-12-17T11:47:31.9049640Z
+PS /> Invoke-AtomicTest T1552.001 -TestNumbers 1
+PathToAtomicsFolder = /root/AtomicRedTeam/atomics
+Executing test:
+T1552.001-1 Find AWS credentials
+
+/root/.aws/credentials
+Exit code: 0
+ip: /root/AtomicRedTeam/invoke-atomicredteam/Public/Get-PreferredIPAddress.ps1:9
+Line |
+   9 |          return ip -4 -br addr show | sed -n -e 's/^.*UP\s* //p' | cut …
+     |                 ~~
+     | The term 'ip' is not recognized as a name of a cmdlet, function, script file, or executable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+ip: /root/AtomicRedTeam/invoke-atomicredteam/Public/Get-PreferredIPAddress.ps1:9
+Line |
+   9 |          return ip -4 -br addr show | sed -n -e 's/^.*UP\s* //p' | cut …
+     |                 ~~
+     | The term 'ip' is not recognized as a name of a cmdlet, function, script file, or executable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+Done executing test:
+T1552.001-1 Find AWS credentials
+
+PS /> "END: $((Get-Date).ToUniversalTime().ToString('o'))"
+END: 2026-12-17T11:47:35.8644944Z
+PS /> Stop-Transcript
+**********************
+PowerShell transcript end
+End time: 20261217114735
+**********************

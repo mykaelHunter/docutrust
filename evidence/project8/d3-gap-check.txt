@@ -1,0 +1,110 @@
+=== D3 DETECTION GAP CHECK Thu Dec 17 11:26:47 AM UTC 2026 ===
+Test window: 2026-12-17T11:20:42Z to 11:20:44Z (searching 2026-12-17T11:19:30Z to 2026-12-17T11:23:00Z)
+
+## 1. Where did the attacker pod run?
+NAME              READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+atomic-attacker   1/1     Running   0          30m   10.42.0.42   k3d-docutrust-server-0   <none>           <none>
+
+## 2. Attacker pod logs
+
+## 3. DocuTrust app pod logs in window
+-- pod/docutrust-api-6575545b9f-2hfj2
+-- pod/docutrust-api-6575545b9f-v9dsq
+
+## 4. Kubernetes events in docutrust namespace
+LAST SEEN   TYPE      REASON                  OBJECT                                  MESSAGE
+37m         Normal    Scheduled               pod/docutrust-api-6575545b9f-2hfj2      Successfully assigned docutrust/docutrust-api-6575545b9f-2hfj2 to k3d-docutrust-server-0
+30m         Normal    Scheduled               pod/atomic-attacker                     Successfully assigned docutrust/atomic-attacker to k3d-docutrust-server-0
+41m         Normal    Scheduled               pod/docutrust-api-75f97cff96-2c5ts      Successfully assigned docutrust/docutrust-api-75f97cff96-2c5ts to k3d-docutrust-server-0
+41m         Normal    Scheduled               pod/docutrust-api-8486f96c4b-xszk4      Successfully assigned docutrust/docutrust-api-8486f96c4b-xszk4 to k3d-docutrust-server-0
+41m         Normal    Scheduled               pod/docutrust-api-75f97cff96-lz7zp      Successfully assigned docutrust/docutrust-api-75f97cff96-lz7zp to k3d-docutrust-agent-0
+37m         Normal    Scheduled               pod/docutrust-api-6575545b9f-v9dsq      Successfully assigned docutrust/docutrust-api-6575545b9f-v9dsq to k3d-docutrust-agent-0
+41m         Normal    Scheduled               pod/postgres-0                          Successfully assigned docutrust/postgres-0 to k3d-docutrust-server-0
+41m         Normal    ScalingReplicaSet       deployment/docutrust-api                Scaled up replica set docutrust-api-75f97cff96 from 0 to 2
+41m         Normal    SuccessfulCreate        replicaset/docutrust-api-75f97cff96     Created pod: docutrust-api-75f97cff96-lz7zp
+41m         Normal    Provisioning            persistentvolumeclaim/data-postgres-0   External provisioner is provisioning volume for claim "docutrust/data-postgres-0"
+41m         Normal    SuccessfulCreate        statefulset/postgres                    Create Pod postgres-0 in StatefulSet postgres successful
+41m         Normal    WaitForFirstConsumer    persistentvolumeclaim/data-postgres-0   waiting for first consumer to be created before binding
+41m         Normal    SuccessfulCreate        replicaset/docutrust-api-75f97cff96     Created pod: docutrust-api-75f97cff96-2c5ts
+41m         Normal    SuccessfulCreate        statefulset/postgres                    Create Claim data-postgres-0 Pod postgres-0 in StatefulSet postgres success
+41m         Normal    ScalingReplicaSet       deployment/docutrust-api                Scaled up replica set docutrust-api-8486f96c4b from 0 to 1
+41m         Normal    ExternalProvisioning    persistentvolumeclaim/data-postgres-0   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+41m         Normal    ProvisioningSucceeded   persistentvolumeclaim/data-postgres-0   Successfully provisioned volume pvc-65d8ee64-f961-4355-b18b-30ea4740435a
+41m         Normal    Pulling                 pod/postgres-0                          Pulling image "postgres:16.4"
+41m         Normal    SuccessfulCreate        replicaset/docutrust-api-8486f96c4b     Created pod: docutrust-api-8486f96c4b-xszk4
+40m         Normal    Pulled                  pod/postgres-0                          Successfully pulled image "postgres:16.4" in 36.615s (36.615s including waiting). Image size: 153472075 bytes.
+40m         Normal    Started                 pod/postgres-0                          Container started
+40m         Normal    Created                 pod/postgres-0                          Container created
+38m         Normal    Pulling                 pod/docutrust-api-75f97cff96-lz7zp      Pulling image "docutrust:0.1.0"
+38m         Normal    Pulling                 pod/docutrust-api-75f97cff96-2c5ts      Pulling image "docutrust:0.1.0"
+38m         Warning   Failed                  pod/docutrust-api-75f97cff96-lz7zp      Failed to pull image "docutrust:0.1.0": failed to pull and unpack image "docker.io/library/docutrust:0.1.0": failed to resolve reference "docker.io/library/docutrust:0.1.0": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+38m         Warning   Failed                  pod/docutrust-api-75f97cff96-lz7zp      Error: ErrImagePull
+38m         Warning   Failed                  pod/docutrust-api-75f97cff96-2c5ts      Error: ErrImagePull
+38m         Warning   Failed                  pod/docutrust-api-75f97cff96-2c5ts      Failed to pull image "docutrust:0.1.0": failed to pull and unpack image "docker.io/library/docutrust:0.1.0": failed to resolve reference "docker.io/library/docutrust:0.1.0": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+38m         Normal    BackOff                 pod/docutrust-api-75f97cff96-2c5ts      Back-off pulling image "docutrust:0.1.0"
+38m         Warning   Failed                  pod/docutrust-api-75f97cff96-2c5ts      Error: ImagePullBackOff
+38m         Normal    Pulled                  pod/docutrust-api-6575545b9f-2hfj2      Container image "ghcr.io/mykaelhunter/docutrust@sha256:660c1bc2a8327e8c83787a53c0f149251a6a52f79f5342ef6220361a40cbbac4" already present on machine and can be accessed by the pod
+38m         Normal    ScalingReplicaSet       deployment/docutrust-api                Scaled down replica set docutrust-api-75f97cff96 from 2 to 1
+38m         Normal    SuccessfulDelete        replicaset/docutrust-api-75f97cff96     Deleted pod: docutrust-api-75f97cff96-2c5ts
+38m         Normal    Created                 pod/docutrust-api-6575545b9f-2hfj2      Container created
+38m         Normal    SuccessfulCreate        replicaset/docutrust-api-6575545b9f     Created pod: docutrust-api-6575545b9f-2hfj2
+38m         Normal    Started                 pod/docutrust-api-6575545b9f-2hfj2      Container started
+38m         Normal    ScalingReplicaSet       deployment/docutrust-api                Scaled up replica set docutrust-api-6575545b9f from 0 to 1
+37m         Warning   Failed                  pod/docutrust-api-75f97cff96-lz7zp      Error: ImagePullBackOff
+37m         Normal    BackOff                 pod/docutrust-api-75f97cff96-lz7zp      Back-off pulling image "docutrust:0.1.0"
+37m         Normal    ScalingReplicaSet       deployment/docutrust-api                Scaled down replica set docutrust-api-75f97cff96 from 1 to 0
+37m         Normal    SuccessfulCreate        replicaset/docutrust-api-6575545b9f     Created pod: docutrust-api-6575545b9f-v9dsq
+37m         Normal    Pulled                  pod/docutrust-api-6575545b9f-v9dsq      Container image "ghcr.io/mykaelhunter/docutrust@sha256:660c1bc2a8327e8c83787a53c0f149251a6a52f79f5342ef6220361a40cbbac4" already present on machine and can be accessed by the pod
+37m         Normal    Created                 pod/docutrust-api-6575545b9f-v9dsq      Container created
+37m         Normal    Started                 pod/docutrust-api-6575545b9f-v9dsq      Container started
+37m         Normal    SuccessfulDelete        replicaset/docutrust-api-75f97cff96     Deleted pod: docutrust-api-75f97cff96-lz7zp
+37m         Normal    ScalingReplicaSet       deployment/docutrust-api                Scaled up replica set docutrust-api-6575545b9f from 1 to 2
+37m         Normal    Pulled                  pod/docutrust-api-8486f96c4b-xszk4      Container image "ghcr.io/mykaelhunter/docutrust@sha256:660c1bc2a8327e8c83787a53c0f149251a6a52f79f5342ef6220361a40cbbac4" already present on machine and can be accessed by the pod
+37m         Warning   Failed                  pod/docutrust-api-8486f96c4b-xszk4      Error: container has runAsNonRoot and image has non-numeric user (docutrust), cannot verify user is non-root (pod: "docutrust-api-8486f96c4b-xszk4_docutrust(35c46d5c-1ff4-4bd3-a504-4cd20719a3a7)", container: api)
+37m         Normal    ScalingReplicaSet       deployment/docutrust-api                Scaled down replica set docutrust-api-8486f96c4b from 1 to 0
+37m         Normal    SuccessfulDelete        replicaset/docutrust-api-8486f96c4b     Deleted pod: docutrust-api-8486f96c4b-xszk4
+30m         Normal    Pulling                 pod/atomic-attacker                     Pulling image "mcr.microsoft.com/powershell:ubuntu-22.04"
+29m         Normal    Started                 pod/atomic-attacker                     Container started
+29m         Normal    Created                 pod/atomic-attacker                     Container created
+29m         Normal    Pulled                  pod/atomic-attacker                     Successfully pulled image "mcr.microsoft.com/powershell:ubuntu-22.04" in 37.49s (37.49s including waiting). Image size: 131930965 bytes.
+
+## 5. k3s node logs in window (all lines, then keyword hits)
+-- k3d-docutrust-server-0 total lines in window:
+7
+-- k3d-docutrust-server-0 keyword hits (aws|credentials|T1552|atomic|find /):
+NO MATCHES
+-- k3d-docutrust-agent-0 total lines in window:
+2
+-- k3d-docutrust-agent-0 keyword hits (aws|credentials|T1552|atomic|find /):
+NO MATCHES
+
+## 6. Kyverno logs in window
+NO MATCHES
+
+## 7. Any alerting or security event resources
+NAMESPACE   LAST SEEN   TYPE      REASON      OBJECT                                             MESSAGE
+kyverno     55m         Warning   Unhealthy   pod/kyverno-admission-controller-55f6c5f74-kzwrw   Readiness probe failed: Get "https://10.42.1.234:9443/health/readiness": net/http: request canceled (Client.Timeout exceeded while awaiting headers)
+kyverno     55m         Warning   Unhealthy   pod/kyverno-cleanup-controller-597f6857c4-76krv    Liveness probe failed: Get "https://10.42.1.236:9443/health/liveness": dial tcp 10.42.1.236:9443: connect: connection refused
+kyverno     55m         Warning   Unhealthy   pod/kyverno-cleanup-controller-597f6857c4-76krv    Readiness probe failed: Get "https://10.42.1.236:9443/health/readiness": dial tcp 10.42.1.236:9443: connect: connection refused
+kyverno     55m         Warning   Unhealthy   pod/kyverno-admission-controller-55f6c5f74-kzwrw   Liveness probe failed: Get "https://10.42.1.234:9443/health/liveness": dial tcp 10.42.1.234:9443: connect: connection refused
+kyverno     55m         Warning   Unhealthy   pod/kyverno-admission-controller-55f6c5f74-kzwrw   Readiness probe failed: Get "https://10.42.1.234:9443/health/readiness": dial tcp 10.42.1.234:9443: connect: connection refused
+kyverno     55m         Warning   Unhealthy   pod/kyverno-admission-controller-55f6c5f74-kzwrw   Startup probe failed: Get "https://10.42.1.234:9443/health/liveness": dial tcp 10.42.1.234:9443: connect: connection refused
+docutrust   38m         Warning   Failed      pod/docutrust-api-75f97cff96-lz7zp                 Failed to pull image "docutrust:0.1.0": failed to pull and unpack image "docker.io/library/docutrust:0.1.0": failed to resolve reference "docker.io/library/docutrust:0.1.0": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+docutrust   38m         Warning   Failed      pod/docutrust-api-75f97cff96-lz7zp                 Error: ErrImagePull
+docutrust   38m         Warning   Failed      pod/docutrust-api-75f97cff96-2c5ts                 Failed to pull image "docutrust:0.1.0": failed to pull and unpack image "docker.io/library/docutrust:0.1.0": failed to resolve reference "docker.io/library/docutrust:0.1.0": pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+docutrust   38m         Warning   Failed      pod/docutrust-api-75f97cff96-2c5ts                 Error: ErrImagePull
+docutrust   38m         Warning   Failed      pod/docutrust-api-75f97cff96-2c5ts                 Error: ImagePullBackOff
+docutrust   37m         Warning   Failed      pod/docutrust-api-75f97cff96-lz7zp                 Error: ImagePullBackOff
+docutrust   37m         Warning   Failed      pod/docutrust-api-8486f96c4b-xszk4                 Error: container has runAsNonRoot and image has non-numeric user (docutrust), cannot verify user is non-root (pod: "docutrust-api-8486f96c4b-xszk4_docutrust(35c46d5c-1ff4-4bd3-a504-4cd20719a3a7)", container: api)
+## 5b. Actual node log lines in the test window
+-- k3d-docutrust-server-0
+I1217 11:20:12.351627      39 cidrallocator.go:278] updated ClusterIP allocator for Service CIDR 10.43.0.0/16
+W1217 11:20:15.443077      39 info.go:53] Couldn't collect info from any of the files in "/etc/machine-id,/var/lib/dbus/machine-id"
+I1217 11:20:15.558564      39 node.go:197] "NodeIPs changed for the node" node="k3d-docutrust-server-0" newNodeIPs=["172.18.0.2"] oldNodeIPs=["172.18.0.4"]
+time="2026-12-17T11:20:15Z" level=info msg="COMPACT compactRev=4051302 targetCompactRev=4052053 currentRev=4053053"
+time="2026-12-17T11:20:15Z" level=info msg="COMPACT deleted 751 rows from 751 revisions in 24.903007ms - compacted to 4052053/4053053"
+time="2026-12-17T11:20:15Z" level=info msg="COMPACT compacted from 4051302 to 4052053 in 1 transactions over 25ms"
+E1217 11:22:53.942851      39 conn.go:339] Error on socket receive: read tcp 172.18.0.2:6443->172.18.0.4:39984: use of closed network connection
+-- k3d-docutrust-agent-0
+I1217 11:21:15.864513      39 node.go:197] "NodeIPs changed for the node" node="k3d-docutrust-agent-0" newNodeIPs=["172.18.0.3"] oldNodeIPs=["172.18.0.2"]
+W1217 11:21:16.960362      39 info.go:53] Couldn't collect info from any of the files in "/etc/machine-id,/var/lib/dbus/machine-id"

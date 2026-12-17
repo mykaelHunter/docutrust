@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: atomic-attacker
+  namespace: docutrust
+  labels: { app: atomic-attacker, purpose: breach-simulation }
+spec:
+  containers:
+    - name: pwsh
+      image: mcr.microsoft.com/powershell:ubuntu-22.04
+      command: ["sleep", "infinity"]

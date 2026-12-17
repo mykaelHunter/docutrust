@@ -1,0 +1,46 @@
+driver:
+  kind: modern_ebpf
+collectors:
+  containerd:
+    enabled: true
+    socket: /run/k3s/containerd/containerd.sock
+  docker:
+    enabled: false
+  crio:
+    enabled: false
+falco:
+  json_output: true
+  json_include_output_property: true
+  log_level: info
+tty: true
+customRules:
+  docutrust-credential-rules.yaml: |-
+    - rule: Credential File Search in Container
+      desc: >
+        A process in a container is searching the filesystem for cloud credential
+        files. Matches the behavior of MITRE ATT&CK T1552.001 atomic tests
+        (find / -path '*/.aws/credentials'). Process-execution based, because
+        find lists paths but never opens the file.
+      condition: >
+        spawned_process and container
+        and proc.name in (find, locate, grep, egrep, fgrep)
+        and (proc.args contains ".aws/credentials" or proc.args contains ".aws/")
+      output: >
+        Credential file search in container (T1552.001)
+        (user=%user.name cmd=%proc.cmdline parent=%proc.pname
+        pod=%k8s.pod.name ns=%k8s.ns.name container=%container.name
+        image=%container.image.repository)
+      priority: WARNING
+      tags: [container, mitre_credential_access, T1552.001, docutrust]
+
+    - rule: Cloud Credential File Opened in Container
+      desc: A process in a container opened a cloud credentials file for reading.
+      condition: >
+        open_read and container
+        and (fd.name endswith "/.aws/credentials" or fd.name endswith "/.aws/config")
+      output: >
+        Cloud credential file opened (T1552.001)
+        (user=%user.name file=%fd.name cmd=%proc.cmdline
+        pod=%k8s.pod.name ns=%k8s.ns.name container=%container.name)
+      priority: WARNING
+      tags: [container, mitre_credential_access, T1552.001, docutrust]

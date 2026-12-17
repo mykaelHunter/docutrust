@@ -1,0 +1,52 @@
+=== D1 BASELINE Thu Dec 17 10:49:56 AM UTC 2026 ===
+
+## 1. Everything running in the cluster
+NAMESPACE     NAME                                            READY   STATUS      RESTARTS         AGE
+default       docutrust-signed                                1/1     Running     149 (149m ago)   34d
+docutrust     docutrust-api-6575545b9f-2hfj2                  1/1     Running     0                67s
+docutrust     docutrust-api-6575545b9f-v9dsq                  1/1     Running     0                55s
+docutrust     postgres-0                                      1/1     Running     0                4m48s
+kube-system   coredns-8db54c48d-q98rq                         1/1     Running     110 (149m ago)   35d
+kube-system   helm-install-traefik-crd-qc9fg                  0/1     Completed   0                35d
+kube-system   local-path-provisioner-5d9d9885bc-2wt49         1/1     Running     118 (149m ago)   35d
+kube-system   metrics-server-786d997795-h49sx                 1/1     Running     97 (149m ago)    35d
+kube-system   svclb-traefik-353e3f6e-76v8p                    2/2     Running     249 (149m ago)   35d
+kube-system   svclb-traefik-353e3f6e-fktxr                    2/2     Running     307 (149m ago)   35d
+kube-system   traefik-9bcdbbd9-t5hc4                          1/1     Running     113 (149m ago)   35d
+kyverno       kyverno-admission-controller-55f6c5f74-kzwrw    1/1     Running     885 (18m ago)    35d
+kyverno       kyverno-background-controller-54478495f-xp748   1/1     Running     673 (18m ago)    35d
+kyverno       kyverno-cleanup-controller-597f6857c4-76krv     1/1     Running     890 (18m ago)    35d
+kyverno       kyverno-reports-controller-86cbfc5499-4q7cm     1/1     Running     950 (18m ago)    35d
+
+## 2. Runtime detection tooling (Falco, Tetragon, Tracee, Wazuh, osquery)
+NONE FOUND
+NAME       	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART                        	APP VERSION
+kyverno    	kyverno    	3       	2026-11-11 17:47:17.358308792 +0100 WAT	deployed	kyverno-3.9.2                	v1.19.2    
+traefik    	kube-system	1       	2026-11-11 15:21:56.735534216 +0000 UTC	deployed	traefik-39.0.701+up39.0.7    	v3.6.12    
+traefik-crd	kube-system	1       	2026-11-11 15:21:47.245134717 +0000 UTC	deployed	traefik-crd-39.0.701+up39.0.7	v3.6.12    
+
+## 3. Kubernetes API audit logging
+/bin/k3s server                                                    
+sh -c for p in /proc/[0-9]*; do tr "\0" " " < $p/cmdline 2>/dev/null; echo; done | grep "k3s server" 
+sh -c for p in /proc/[0-9]*; do tr "\0" " " < $p/cmdline 2>/dev/null; echo; done | grep "k3s server" 
+cat: /etc/rancher/k3s/config.yaml: No such file or directory
+k3s.yaml
+[server --tls-san 0.0.0.0 --tls-san k3d-docutrust-serverlb]
+
+## 4. What the DocuTrust app logs
+Found 2 pods, using pod/docutrust-api-6575545b9f-2hfj2
+◇ injected env (0) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+DocuTrust dev listening on 3000
+
+## 5. Process and file monitoring inside the app container
+sh: 1: ps: not found
+no auditd/aide/tripwire
+
+## 6. Network policies
+No resources found
+
+## 7. Admission policies (deploy-time only)
+Warning: kyverno.io/v1 ClusterPolicy is deprecated and will be removed in a future release; migrate to ValidatingPolicy, MutatingPolicy, GeneratingPolicy or ImageValidatingPolicy (policies.kyverno.io), see https://kyverno.io/docs/guides/migration-to-cel/
+NAME                         ADMISSION   BACKGROUND   READY   AGE   MESSAGE
+verify-docutrust-sbom        true        true         True    35d   Ready
+verify-docutrust-signature   true        true         True    35d   Ready
