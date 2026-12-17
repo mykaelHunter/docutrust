@@ -1,0 +1,82 @@
+name: Breach Simulation
+
+on:
+  schedule:
+    - cron: "0 3 * * *"        # daily 03:00 UTC (default branch only)
+  workflow_dispatch:
+    inputs:
+      disable_custom_rules:
+        description: "Negative control: install Falco WITHOUT the DocuTrust rules (gate must fail)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: breach-sim
+  cancel-in-progress: false
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create throwaway k3d cluster
+        run: |
+          curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | TAG=v5.9.0 bash
+          k3d cluster create sim --agents 0 --wait
+          kubectl get nodes
+
+      - name: Install Falco with DocuTrust rules
+        run: |
+          helm repo add falcosecurity https://falcosecurity.github.io/charts
+          helm repo update
+          EXTRA=""
+          if [ "${{ inputs.disable_custom_rules }}" = "true" ]; then
+            echo "NEGATIVE CONTROL: custom rules removed"
+            EXTRA="--set customRules=null"
+          fi
+          helm install falco falcosecurity/falco -n falco --create-namespace \
+            -f detection/falco-values.yaml $EXTRA
+          kubectl -n falco rollout status ds/falco --timeout=300s
+          sleep 15
+
+      - name: Deploy attacker pod
+        run: |
+          kubectl create namespace docutrust
+          kubectl apply -f evidence/project8/attacker-pod.yaml
+          kubectl wait --for=condition=Ready pod/atomic-attacker -n docutrust --timeout=300s
+          kubectl exec -n docutrust atomic-attacker -- bash -c \
+            'apt-get update -qq && apt-get install -y -qq git curl findutils grep >/dev/null'
+
+      - name: Run Atomic Red Team test
+        run: |
+          kubectl cp detection/run-atomic.ps1 docutrust/atomic-attacker:/tmp/run-atomic.ps1
+          kubectl exec -n docutrust atomic-attacker -- pwsh -NoProfile -File /tmp/run-atomic.ps1 \
+            2>&1 | tee atomic.log || true
+          grep -q "Executing test: T1552.001-1" atomic.log \
+            || { echo "::error::Atomic test did not execute (simulation failure, not a detection failure)"; exit 1; }
+
+      - name: Gate, Falco must have detected the technique
+        run: |
+          sleep 10
+          kubectl logs -n falco -l app.kubernetes.io/name=falco -c falco --tail=-1 > falco.log
+          if grep -q '"rule":"Credential File Search in Container"' falco.log; then
+            echo "DETECTED: Falco alerted on T1552.001"
+            grep '"rule":"Credential File Search in Container"' falco.log | head -1
+          else
+            echo "::error::DETECTION GAP: T1552.001 executed but Falco did not alert"
+            exit 1
+          fi
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: breach-sim-evidence
+          path: |
+            atomic.log
+            falco.log
