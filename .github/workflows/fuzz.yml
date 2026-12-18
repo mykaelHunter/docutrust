@@ -1,8 +1,6 @@
 name: Continuous Fuzzing
 
 on:
-  schedule:
-    - cron: "0 2 * * *"   # nightly, 02:00 UTC (default branch only)
   workflow_dispatch:       # manual trigger, for testing only
 
 permissions:
